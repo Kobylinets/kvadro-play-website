@@ -1,0 +1,793 @@
+/* ================= ЗМІННІ (Кольори та шрифти) ================= */
+:root {
+    --primary-color: #ff5e00; /* Яскраво-помаранчевий (акцент) */
+    --primary-hover: #e05300;
+    --bg-color: #121212;      /* Темний фон */
+    --card-bg: #1e1e1e;       /* Фон для карток */
+    --text-color: #f5f5f5;    /* Світлий текст */
+    --text-muted: #a0a0a0;    /* Приглушений текст */
+    --font-main: 'Montserrat', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+/* ================= БАЗОВІ НАЛАШТУВАННЯ ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Робить переходи плавними */
+    scroll-padding-top: 70px; /* Робить відступ, щоб чорна шапка сайту не перекривала заголовки при скролі */
+}
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden; /* Запобігає горизонтальному скролу */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================= КНОПКИ ================= */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: 2px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+/* ================= HEADER (Шапка сайту) ================= */
+.header {
+    background-color: rgba(18, 18, 18, 0.95);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid #333;
+    padding: 15px 0;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-list a {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.nav-list a:hover {
+    color: var(--primary-color);
+}
+
+.phone-link {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.phone-link:hover {
+    color: var(--primary-color);
+}
+
+/* Бургер-меню (приховано на ПК) */
+.burger-menu {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 20px;
+    position: relative;
+    z-index: 1001;
+}
+
+.burger-menu span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-color);
+    position: absolute;
+    left: 0;
+    transition: var(--transition);
+}
+
+.burger-menu span:nth-child(1) { top: 0; }
+.burger-menu span:nth-child(2) { top: 9px; }
+.burger-menu span:nth-child(3) { bottom: 0; }
+
+/* ================= HERO СЕКЦІЯ (Зі слайдером) ================= */
+.hero {
+    height: 100vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden; 
+}
+
+/* Контейнер для слайдів */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+/* Окремий слайд */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out; 
+}
+
+/* Активний слайд, який видно зараз */
+.slide.active {
+    opacity: 1;
+}
+
+/* Темний градієнт поверх фото, щоб текст виділявся */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(18, 18, 18, 0.95));
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+/* ================= МАРШРУТИ (Текстові картки) ================= */
+.routes {
+    padding: 80px 0;
+}
+
+.routes h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.route-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #333;
+    padding: 35px 25px; 
+    display: flex;
+    flex-direction: column;
+}
+
+.route-card:hover {
+    transform: translateY(-10px);
+    border-color: #666; 
+}
+
+/* --- Кольорові плашки (Badges) --- */
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.badge-easy {
+    background-color: #28a745; 
+    color: #fff;
+    box-shadow: 0 0 12px rgba(40, 167, 69, 0.4);
+}
+
+.badge-medium {
+    background-color: #ffc107; 
+    color: #000; 
+    box-shadow: 0 0 12px rgba(255, 193, 7, 0.4);
+}
+
+.badge-hard {
+    background-color: #dc3545; 
+    color: #fff;
+    box-shadow: 0 0 12px rgba(220, 53, 69, 0.4);
+}
+
+/* --- Текст всередині карток --- */
+.route-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.route-info p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ================= КНОПКА В МАРШРУТАХ ================= */
+.route-info {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.route-info p {
+    flex-grow: 1; /* Змушує кнопку завжди бути в самому низу картки */
+    margin-bottom: 25px;
+}
+
+.route-btn {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background-color: #0a0a0a;
+    padding: 60px 0;
+    border-top: 1px solid #333;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; 
+    gap: 40px;
+}
+
+.footer h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.footer-info p {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-btn {
+    background-color: var(--card-bg);
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    font-weight: 600;
+}
+
+.social-btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+/* ================= АДАПТИВНІСТЬ (Медіа-запити) ================= */
+
+/* Планшети */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+}
+
+/* Мобільні телефони */
+@media (max-width: 768px) {
+    .burger-menu {
+        display: block; 
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: -100%; 
+        width: 70%;
+        height: 100vh;
+        background-color: var(--bg-color);
+        padding-top: 80px;
+        transition: right 0.4s ease;
+        border-left: 1px solid #333;
+    }
+
+    .main-nav.active {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .header-contacts {
+        display: none; 
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* ================= ПРО НАС ================= */
+.about {
+    padding: 100px 0;
+    background-color: #161616; 
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.about-text em {
+    color: var(--text-color);
+    font-style: italic;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 15px;
+    display: block;
+    margin-top: 20px;
+}
+
+.about-image-placeholder {
+    flex: 1;
+    height: 400px;
+    background-color: #333;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    border: 1px solid #444;
+    overflow: hidden;
+}
+
+.about-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* Переваги */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-item {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #222;
+    transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.feature-item h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.feature-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 992px) {
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-text em {
+        border-left: none;
+        padding-left: 0;
+        border-top: 3px solid var(--primary-color);
+        padding-top: 15px;
+        display: inline-block;
+    }
+
+    .about-image-placeholder {
+        width: 100%;
+        max-width: 600px; 
+    }
+}
+
+/* ================= ГАЛЕРЕЯ ================= */
+.gallery {
+    padding: 80px 0;
+    background-color: var(--card-bg); 
+}
+
+.gallery h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 250px; 
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1); 
+}
+
+/* ХОВАЄМО ДОДАТКОВІ ФОТО ЗА ЗАМОВЧУВАННЯМ */
+.gallery-item.extra-item {
+    display: none;
+}
+
+/* КЛАС ЯКИЙ ПОКАЖЕ ФОТО (ДОДАЄТЬСЯ ЧЕРЕЗ JS) */
+.gallery-item.extra-item.show {
+    display: block;
+}
+
+/* Обгортка для кнопки "Всі фото" */
+.gallery-btn-wrapper {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ================= LIGHTBOX (Модальне вікно) ================= */
+.lightbox {
+    display: none; 
+    position: fixed;
+    z-index: 2000; 
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90vh;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px; right: 35px;
+    color: var(--text-muted);
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lightbox-close:hover {
+    color: var(--primary-color);
+}
+
+/* ================= СТИЛІ ДЛЯ ВІДЕО ТА ПЛЕЄРА ================= */
+.gallery-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover video {
+    transform: scale(1.1); 
+}
+
+/* Іконка Play поверх відео-прев'ю */
+.video-item {
+    position: relative;
+}
+
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.9);
+    pointer-events: none; 
+    text-shadow: 0 0 15px rgba(0,0,0,0.9);
+    z-index: 10; /* Тримає іконку поверх відео */
+}
+
+/* Налаштування відео всередині модального вікна */
+#lightbox-video {
+    display: none; /* Ховаємо плеєр за замовчуванням */
+    max-width: 90%;
+    max-height: 90vh;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    outline: none;
+}
+
+/* ================= МОДАЛЬНЕ ВІКНО БРОНЮВАННЯ ================= */
+.booking-modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 3000; /* Поверх усього */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.booking-modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.booking-modal-content {
+    background-color: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.booking-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.booking-close:hover {
+    color: var(--primary-color);
+}
+
+.booking-modal-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.booking-modal-content p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+/* --- Кнопки соцмереж у вікні --- */
+.booking-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.book-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.book-link:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+    color: #fff;
+}
+
+.tg-link {
+    background-color: #2AABEE; /* Колір Telegram */
+}
+
+.vb-link {
+    background-color: #7360F2; /* Колір Viber */
+}
+
+.phone-link-btn {
+    background-color: #28a745; /* Колір дзвінка (зелений) */
+}
+
+/* ================= GOOGLE MAP (Розташування) ================= */
+.footer-map-section {
+    margin-bottom: 50px; /* Відступ від карти до блоку з контактами */
+    text-align: center; /* Центруємо заголовок */
+}
+
+.footer-map-section h3 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+.map-container {
+    width: 100%;
+    height: 350px; /* Висота карти */
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #333; /* Легка рамка під стиль сайту */
+    background-color: #222; /* Фон-заглушка, поки вантажиться карта */
+}
+
+/* Робимо iframe гнучким, щоб він не вилазив за межі екрану на телефонах */
+.map-container iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+}
+
+/* Вирівнюємо відступи у підвалі для нового макета */
+.footer-inner {
+    border-top: 1px solid #333; /* Легка лінія-розділювач над контактами */
+    padding-top: 40px;
+}
