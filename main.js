@@ -1,6 +1,6 @@
 // Підключення Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCADbyW5ABpP9MYpahYbZYd9vporitFxzw",
@@ -144,34 +144,64 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ================= FIREBASE ВІДПРАВКА ДАНИХ З ФОРМИ =================
+  // ================= FIREBASE ВІДПРАВКА ДАНИХ З ФОРМИ (З перевіркою) =================
     const testForm = document.getElementById('test-form');
     
     if (testForm) {
+        // Додаємо обмеження, щоб не можна було обрати дату в минулому
+        const dateInput = document.getElementById('test-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
         testForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const name = document.getElementById('test-name').value;
             const phone = document.getElementById('test-phone').value;
+            const date = document.getElementById('test-date').value;
+            const time = document.getElementById('test-time').value;
             const submitBtn = testForm.querySelector('button');
             
-            submitBtn.textContent = 'Відправка...';
+            submitBtn.textContent = 'Перевірка вільного часу...';
+            submitBtn.disabled = true; // Блокуємо кнопку на час перевірки
             
             try {
+                // 1. ПЕРЕВІРКА ОВЕРБУКІНГУ: Шукаємо чи є бронь на цю ж дату і час
+                const q = query(
+                    collection(db, "bookings"), 
+                    where("date", "==", date), 
+                    where("time", "==", time)
+                );
+                
+                const querySnapshot = await getDocs(q);
+                
+                // Якщо знайшли хоча б один такий самий запис — відмовляємо
+                if (!querySnapshot.empty) {
+                    alert(`Вибачте, на ${date} о ${time} квадроцикли вже заброньовані. Будь ласка, оберіть інший час або дату!`);
+                    submitBtn.textContent = 'Забронювати час';
+                    submitBtn.disabled = false;
+                    return; // Зупиняємо виконання, нічого не записуємо
+                }
+
+                // 2. ЯКЩО ВІЛЬНО: Робимо запис у базу
+                submitBtn.textContent = 'Бронюємо...';
                 await addDoc(collection(db, "bookings"), {
                     name: name,
                     phone: phone,
+                    date: date,
+                    time: time,
                     timestamp: new Date()
                 });
                 
-                alert("Успіх! Заявка відправлена в базу даних.");
+                alert("Успіх! Час успішно заброньовано.");
                 testForm.reset();
                 closeBookingModal();
             } catch (error) {
                 console.error("Помилка:", error);
-                alert("Не вдалося відправити. Перевірте консоль браузера.");
+                alert("Не вдалося відправити. Перевірте з'єднання з інтернетом.");
             } finally {
-                submitBtn.textContent = 'Відправити в базу';
+                submitBtn.textContent = 'Забронювати час';
+                submitBtn.disabled = false;
             }
         });
     }
