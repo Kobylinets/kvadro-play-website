@@ -144,9 +144,9 @@
                     </div>
 
                     <div class="gallery-item video-item">
-    <video src="Gallery/gallery_video-1.mp4#t=0.001" muted playsinline preload="metadata"></video>
-    <div class="play-icon">▶</div>
-</div>
+                        <video src="Gallery/gallery_video-1.mp4#t=0.001" muted playsinline preload="metadata"></video>
+                        <div class="play-icon">▶</div>
+                    </div>
 
                     <div class="gallery-item">
                         <img src="Gallery/gallery-2.jpg" alt="Групова поїздка">
@@ -156,16 +156,16 @@
                     </div>
 
                    <div class="gallery-item extra-item video-item">
-    <video src="Gallery/gallery_video-2.MOV#t=0.001" muted playsinline preload="metadata"></video>
-    <div class="play-icon">▶</div>
-</div>
+                        <video src="Gallery/gallery_video-2.MOV#t=0.001" muted playsinline preload="metadata"></video>
+                        <div class="play-icon">▶</div>
+                    </div>
                     <div class="gallery-item extra-item">
                         <img src="Gallery/gallery-4.jpg" alt="Екстрим фото 4">
                     </div>
                    <div class="gallery-item extra-item video-item">
-    <video src="Gallery/gallery_video-3.MOV#t=0.001" muted playsinline preload="metadata"></video>
-    <div class="play-icon">▶</div>
-</div>
+                        <video src="Gallery/gallery_video-3.MOV#t=0.001" muted playsinline preload="metadata"></video>
+                        <div class="play-icon">▶</div>
+                    </div>
                     <div class="gallery-item extra-item">
                         <img src="Gallery/gallery-5.jpg" alt="Екстрим фото 4">
                     </div>
@@ -190,7 +190,17 @@
         <div class="booking-modal-content">
             <span class="booking-close">&times;</span>
             <h3>Зв'яжіться з нами</h3>
-            <p>Оберіть зручний спосіб для бронювання поїздки:</p>
+            <p>Залиште дані, і ми перетелефонуємо:</p>
+            
+            <!-- ТЕСТОВА ФОРМА ДЛЯ FIREBASE -->
+            <form id="test-form" style="margin-bottom: 25px; display: flex; flex-direction: column; gap: 10px;">
+                <input type="text" id="test-name" placeholder="Ваше ім'я" required style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff;">
+                <input type="tel" id="test-phone" placeholder="Ваш телефон" required style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff;">
+                <button type="submit" class="btn btn-primary" style="padding: 12px;">Відправити в базу</button>
+            </form>
+            <hr style="border-color: #333; margin-bottom: 20px;">
+
+            <p>Або оберіть зручний спосіб для бронювання поїздки:</p>
             
             <div class="booking-options">
                 <a href="https://t.me/+380681014545" target="_blank" class="book-link tg-link">
@@ -237,6 +247,8 @@
             
         </div>
     </footer>
-    <script src="main.js"></script>
+    
+    <!-- Підключення скрипта як модуля для роботи Firebase -->
+    <script type="module" src="main.js"></script>
 </body>
 </html>
