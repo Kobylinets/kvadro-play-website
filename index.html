@@ -192,11 +192,23 @@
             <h3>Зв'яжіться з нами</h3>
             <p>Залиште дані, і ми перетелефонуємо:</p>
             
-            <!-- ТЕСТОВА ФОРМА ДЛЯ FIREBASE -->
+            <!-- ТЕСТОВА ФОРМА ДЛЯ FIREBASE (З датою і часом) -->
             <form id="test-form" style="margin-bottom: 25px; display: flex; flex-direction: column; gap: 10px;">
                 <input type="text" id="test-name" placeholder="Ваше ім'я" required style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff;">
                 <input type="tel" id="test-phone" placeholder="Ваш телефон" required style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff;">
-                <button type="submit" class="btn btn-primary" style="padding: 12px;">Відправити в базу</button>
+                
+                <!-- Нові поля: Дата і Час -->
+                <input type="date" id="test-date" required style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff; color-scheme: dark;">
+                <select id="test-time" required style="padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff;">
+                    <option value="" disabled selected>Оберіть час поїздки</option>
+                    <option value="10:00">10:00 - 12:00</option>
+                    <option value="12:00">12:00 - 14:00</option>
+                    <option value="14:00">14:00 - 16:00</option>
+                    <option value="16:00">16:00 - 18:00</option>
+                    <option value="18:00">18:00 - 20:00</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary" style="padding: 12px; margin-top: 5px;">Забронювати час</button>
             </form>
             <hr style="border-color: #333; margin-bottom: 20px;">
 
