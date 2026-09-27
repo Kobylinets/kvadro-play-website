@@ -1,3 +1,19 @@
+// Підключення Firebase
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCADbyW5ABpP9MYpahYbZYd9vporitFxzw",
+    authDomain: "kvadroplay-210f4.firebaseapp.com",
+    projectId: "kvadroplay-210f4",
+    storageBucket: "kvadroplay-210f4.firebasestorage.app",
+    messagingSenderId: "732087960465",
+    appId: "1:732087960465:web:981aa6eb45f06458949030"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 document.addEventListener('DOMContentLoaded', () => {
     const burgerMenu = document.querySelector('.burger-menu');
     const mainNav = document.querySelector('.main-nav');
@@ -27,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ================= ГАЛЕРЕЯ (Lightbox для ФОТО та ВІДЕО) =================
-    const galleryItems = document.querySelectorAll('.gallery-item'); // Тепер слухаємо клік по всій картці
+    const galleryItems = document.querySelectorAll('.gallery-item');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxVideo = document.getElementById('lightbox-video');
@@ -36,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (galleryItems.length > 0 && lightbox) {
         galleryItems.forEach(item => {
             item.addEventListener('click', () => {
-                // Шукаємо, що саме лежить у цій картці
                 const img = item.querySelector('img');
                 const video = item.querySelector('video');
 
@@ -44,25 +59,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.body.style.overflow = 'hidden'; 
 
                 if (img) {
-                    // Якщо в картці є картинка
-                    lightboxImg.style.display = 'block';  // Показуємо фото
-                    lightboxVideo.style.display = 'none'; // Ховаємо відео-плеєр
+                    lightboxImg.style.display = 'block';
+                    lightboxVideo.style.display = 'none';
                     lightboxImg.src = img.src; 
                     
-                    // Зупиняємо відео про всяк випадок
                     lightboxVideo.pause();
                     lightboxVideo.src = ''; 
                 } else if (video) {
-                    // Якщо в картці є відео
-                    lightboxVideo.style.display = 'block'; // Показуємо відео-плеєр
-                    lightboxImg.style.display = 'none';    // Ховаємо фото
+                    lightboxVideo.style.display = 'block';
+                    lightboxImg.style.display = 'none';
                     lightboxVideo.src = video.src || video.currentSrc; 
-                    lightboxVideo.play(); // Запускаємо відео
+                    lightboxVideo.play();
                 }
             });
         });
 
-        // Функція для закриття та очищення
         const closeLightbox = () => {
             lightbox.classList.remove('active');
             document.body.style.overflow = 'auto'; 
@@ -70,10 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
             lightboxVideo.src = ''; 
         };
 
-        // Закриття при кліку на хрестик
         closeBtn.addEventListener('click', closeLightbox);
 
-        // Закриття при кліку на темний фон
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) {
                 closeLightbox();
@@ -89,7 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
         loadMoreBtn.addEventListener('click', () => {
             let isExpanded = false;
             
-            // Перемикаємо клас видимості для кожного додаткового фото
             extraItems.forEach(item => {
                 item.classList.toggle('show');
                 if (item.classList.contains('show')) {
@@ -97,12 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            // Змінюємо текст кнопки відповідно до стану сітки
             if (isExpanded) {
                 loadMoreBtn.textContent = 'Згорнути';
             } else {
                 loadMoreBtn.textContent = 'Всі фото та відео';
-                // Коли користувач згортає назад, плавно повертаємо його до початку галереї
                 document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
             }
         });
@@ -113,29 +119,59 @@ document.addEventListener('DOMContentLoaded', () => {
     const bookingModal = document.getElementById('booking-modal');
     const closeBookingBtn = document.querySelector('.booking-close');
 
+    const closeBookingModal = () => {
+        if(bookingModal) {
+            bookingModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    };
+
     if (bookBtns.length > 0 && bookingModal) {
-        // Відкриваємо вікно при кліку на будь-яку кнопку "Забронювати/Замовити"
         bookBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                e.preventDefault(); // Запобігає різкому стрибку сторінки, якщо це посилання
+                e.preventDefault();
                 bookingModal.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Блокуємо фон
+                document.body.style.overflow = 'hidden';
             });
         });
 
-        // Функція закриття
-        const closeBookingModal = () => {
-            bookingModal.classList.remove('active');
-            document.body.style.overflow = 'auto'; // Розблоковуємо фон
-        };
-
-        // Закриваємо по хрестику
         closeBookingBtn.addEventListener('click', closeBookingModal);
 
-        // Закриваємо при кліку на темний фон поза вікном
         bookingModal.addEventListener('click', (e) => {
             if (e.target === bookingModal) {
                 closeBookingModal();
+            }
+        });
+    }
+
+    // ================= FIREBASE ВІДПРАВКА ДАНИХ З ФОРМИ =================
+    const testForm = document.getElementById('test-form');
+    
+    if (testForm) {
+        testForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('test-name').value;
+            const phone = document.getElementById('test-phone').value;
+            const submitBtn = testForm.querySelector('button');
+            
+            submitBtn.textContent = 'Відправка...';
+            
+            try {
+                await addDoc(collection(db, "bookings"), {
+                    name: name,
+                    phone: phone,
+                    timestamp: new Date()
+                });
+                
+                alert("Успіх! Заявка відправлена в базу даних.");
+                testForm.reset();
+                closeBookingModal();
+            } catch (error) {
+                console.error("Помилка:", error);
+                alert("Не вдалося відправити. Перевірте консоль браузера.");
+            } finally {
+                submitBtn.textContent = 'Відправити в базу';
             }
         });
     }
